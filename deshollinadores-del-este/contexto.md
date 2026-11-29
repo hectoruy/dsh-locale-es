@@ -8,8 +8,10 @@ La carpeta vive dentro del repo `hectoruy/dsh-locale-es` (repo ajeno al sitio) e
 ## Estado
 - Sitio terminado y probado en local con Playwright (1366px y 390px): sin errores consola/red, sin scroll horizontal, formulario → WhatsApp verificado.
 - Zona de trabajo listada (Maldonado, Punta del Este, San Carlos, La Barra, Manantiales, José Ignacio, Piriápolis, Pan de Azúcar) es una suposición: confirmar con el cliente.
-- Vercel: equipo `mia-2389` (team_R9TGLvrjt7nZtA7EZKXwo3aT), proyecto `deshollinadores-del-este` (prj_ceHOMmyECyBKfH3jzCOdBmy08jsR), dominio `deshollinadores-del-este.vercel.app`, rootDirectory `deshollinadores-del-este`.
-- **Pendiente: primer deploy exitoso.** Deploy por gitSource falló (`git_info_fail`): la cuenta de Vercel no tiene GitHub conectado. Subir binarios en base64 por MCP es muy costoso.
-  Opciones: (a) deploy con archivos + build que baja `img/` del commit público de GitHub, (b) conectar GitHub en Vercel, (c) Netlify (conector no conectado).
+- Vercel: equipo `mia-2389` (team_R9TGLvrjt7nZtA7EZKXwo3aT), proyecto `deshollinadores-del-este` (prj_ceHOMmyECyBKfH3jzCOdBmy08jsR), dominio `deshollinadores-del-este.vercel.app`.
+- **Publicado en producción: https://deshollinadores-del-este.vercel.app** (deploy dpl_7cgPTXQZsy6raS4aLmrDZSgbV5BP, READY). Protección de Vercel (SSO) desactivada para que sea público.
+- Cómo se despliega: la cuenta de Vercel NO tiene GitHub conectado, así que el deploy se crea por API (MCP `create_deployment`) subiendo solo `deploy-vercel/build.sh` + `deploy-vercel/vercel.json`. Settings del proyecto: rootDirectory null, installCommand "", buildCommand `bash build.sh`, outputDirectory `public`.
+  `build.sh` baja la carpeta del sitio desde el tarball público de GitHub en un commit fijo (`SHA=`). Para publicar cambios: commit+push, actualizar `SHA` en build.sh y volver a crear el deploy con esos 2 archivos (target production).
+  Alternativa más simple a futuro: conectar GitHub en Vercel y usar deploy por git (rootDirectory `deshollinadores-del-este`).
+- El sandbox de Claude no tiene salida directa a *.vercel.app (proxy 403); verificar con `web_fetch_vercel_url`.
 - og:image y JSON-LD usan URL absoluta del dominio vercel.app; actualizar si cambia el dominio.
-- Revisar `ssoProtection` del proyecto (por defecto `all_except_custom_domains`) para que la URL pública sea accesible.

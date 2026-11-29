@@ -7,4 +7,4 @@ Landing page estática (HTML + CSS + JS sin dependencias) para Deshollinadores d
 - `vercel.json`: cabeceras de caché y seguridad.
 
 Desarrollo local: `python3 -m http.server` dentro de esta carpeta.
-Deploy: proyecto de Vercel con *Root Directory* = `deshollinadores-del-este`, sin build.
+Deploy: ver `contexto.md` y `deploy-vercel/` (publicado en https://deshollinadores-del-este.vercel.app).
