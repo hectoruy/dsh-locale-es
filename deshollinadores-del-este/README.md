@@ -3,7 +3,7 @@
 Landing page estática (HTML + CSS + JS sin dependencias) para Deshollinadores del Este.
 
 - `index.html`: página completa (estilos y script inline).
-- `img/`: logo (webp), favicon, apple-touch-icon e imagen para compartir (og-image).
+- `img/`: logo (`logo.webp`), favicon, apple-touch-icon e imagen para compartir (og-image).
 - `vercel.json`: cabeceras de caché y seguridad.
 
 Desarrollo local: `python3 -m http.server` dentro de esta carpeta.
